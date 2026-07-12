@@ -35,16 +35,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardBackspace
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -127,42 +125,34 @@ fun MizanKeyGenApp(viewModel: AppViewModel) {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     
-                    // 1. Minimalist Header Row (Raised to top, clean, no bulky banner)
+                    // 1. Ultra-minimalist Settings Icon Button (No header, no banner, completely clean)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .widthIn(max = 520.dp)
-                            .padding(top = 24.dp, bottom = 16.dp, start = 20.dp, end = 20.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                            .padding(top = 16.dp, bottom = 8.dp, start = 20.dp, end = 20.dp),
+                        horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "منظومة التفعيل الدائم 💎",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MizanNavyPrimary
-                        )
-
                         IconButton(
                             onClick = { viewModel.toggleSettings(true) },
                             colors = IconButtonDefaults.iconButtonColors(
-                                containerColor = Color.White
+                                containerColor = Color.Transparent
                             ),
                             modifier = Modifier
                                 .size(40.dp)
-                                .shadow(2.dp, CircleShape)
                                 .testTag("settings_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Settings,
                                 contentDescription = "الإعدادات ضبط الأمان",
-                                tint = MizanNavyPrimary,
+                                tint = MizanNavyPrimary.copy(alpha = 0.4f),
                                 modifier = Modifier.size(20.dp)
                             )
                         }
                     }
 
-                    // 2. Main Generation Controls Workspace Panel
+                    // 2. Main Generation Controls Workspace Panel (Elevated to top)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -234,12 +224,6 @@ fun MizanKeyGenApp(viewModel: AppViewModel) {
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.FlashOn,
-                                            contentDescription = "برق",
-                                            tint = MizanGoldAccent
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
                                         Text(
                                             text = "توليد مفتاح التفعيل ⚡",
                                             fontSize = 15.sp,
@@ -502,7 +486,7 @@ fun MizanKeyGenApp(viewModel: AppViewModel) {
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.KeyboardBackspace,
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                     contentDescription = "الرجوع للمولد الرئيسي",
                                     tint = MizanGoldAccent
                                 )
@@ -577,9 +561,9 @@ fun MizanKeyGenApp(viewModel: AppViewModel) {
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Icon(
-                                            imageVector = if (state.isSecurityConfigured) Icons.Default.Lock else Icons.Default.LockOpen,
+                                            imageVector = Icons.Default.Lock,
                                             contentDescription = "أمان وقفل الرمز",
-                                            tint = if (state.isSecurityConfigured) MizanNavyPrimary else Color.Gray,
+                                            tint = if (state.isSecurityConfigured) MizanNavyPrimary else Color.Gray.copy(alpha = 0.5f),
                                             modifier = Modifier.size(26.dp)
                                         )
                                         Spacer(modifier = Modifier.width(14.dp))
@@ -829,7 +813,7 @@ fun KeyResultCard(
                         .testTag(tag)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ContentCopy,
+                        painter = painterResource(id = R.drawable.ic_copy),
                         contentDescription = "نسخ الكود",
                         modifier = Modifier.size(18.dp),
                         tint = MizanNavyPrimary
@@ -1072,7 +1056,7 @@ fun RecoveryWorkspace(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.Lightbulb,
+                    imageVector = Icons.Default.Info,
                     contentDescription = "مصباح المساعدة",
                     tint = MizanGoldGlow,
                     modifier = Modifier.size(20.dp)

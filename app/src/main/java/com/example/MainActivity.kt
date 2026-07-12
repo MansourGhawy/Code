@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
-import com.example.data.AppDatabase
 import com.example.data.ConfigRepository
 import com.example.ui.MizanKeyGenApp
 import com.example.ui.theme.MyApplicationTheme
@@ -16,9 +15,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        // Setup Room Database & Repository Pattern programmatically
-        val database = AppDatabase.getDatabase(applicationContext)
-        val repository = ConfigRepository(database.configDao())
+        // Setup direct SharedPreferences-backed Repository Pattern
+        val repository = ConfigRepository(applicationContext)
         
         // Instantiate the centralized state-engine ViewModel
         val factory = AppViewModelFactory(repository)
