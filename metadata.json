@@ -1,6 +1,6 @@
 {
-  "name": "تفعيل ميزان الدار",
-  "description": "منظومة تفعيل تطبيق ميزان الدار فائق الأمان الخاصة بالمهندس منصور قطينه للبرمجيات",
+  "name": "الدفتر الذكي برو",
+  "description": "منظومة تفعيل تطبيق الدفتر الذكي برو فائق الأمان الخاصة بالمطور للبرمجيات",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

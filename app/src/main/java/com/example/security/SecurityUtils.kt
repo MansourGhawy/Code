@@ -86,4 +86,50 @@ object SecurityUtils {
         // Return hash to generate standard or extended key
         return hash
     }
+
+    /**
+     * Checks if the device is rooted by verifying common root binaries.
+     */
+    fun isRooted(): Boolean {
+        val paths = arrayOf(
+            "/system/app/Superuser.apk",
+            "/sbin/su",
+            "/system/bin/su",
+            "/system/xbin/su",
+            "/data/local/xbin/su",
+            "/data/local/bin/su",
+            "/system/sd/xbin/su",
+            "/system/bin/failsafe/su",
+            "/data/local/su"
+        )
+        for (path in paths) {
+            if (java.io.File(path).exists()) return true
+        }
+
+        var process: Process? = null
+        return try {
+            process = Runtime.getRuntime().exec(arrayOf("which", "su"))
+            val reader = java.io.BufferedReader(java.io.InputStreamReader(process.inputStream))
+            reader.readLine() != null
+        } catch (t: Throwable) {
+            false
+        } finally {
+            process?.destroy()
+        }
+    }
+
+    /**
+     * Checks if a debugger is actively attached to the application process.
+     */
+    fun isDebuggerAttached(): Boolean {
+        return android.os.Debug.isDebuggerConnected() || android.os.Debug.waitingForDebugger()
+    }
+
+    /**
+     * Checks if the application runs in an insecure compromised environment.
+     */
+    fun isEnvironmentCompromised(): Boolean {
+        return isRooted() || isDebuggerAttached()
+    }
 }
+
