@@ -1,0 +1,6 @@
+{
+  "name": "تفعيل ميزان الدار",
+  "description": "منظومة تفعيل تطبيق ميزان الدار فائق الأمان الخاصة بالمهندس منصور قطينه للبرمجيات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
